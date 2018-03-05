@@ -6,4 +6,5 @@
   * If a match is not found, process the order according to the market rules.
 * Cancel orders
 * List current orders
-* List matched orders
+* List matched orders  
+* List all orders (buy/sell) from a stock  

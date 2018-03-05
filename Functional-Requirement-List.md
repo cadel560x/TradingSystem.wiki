@@ -63,7 +63,7 @@ There is no standard for equity trading systems. Each stock exchange has its own
 14.2.1. Order book key prices  
 14.2.1.1. Buy price  
 14.2.1.2. Ask price  
-14.2.1.3. Last matched price  
+14.2.1.3. Last matched price and its traded share volume  
 14.3. Order book lists  
 14.3.1. Buy list. A descending price ordered list with all buying orders in an stock order book.  
 14.3.2. Sell list. An ascending price ordered list with all sell orders in an stock order book.  

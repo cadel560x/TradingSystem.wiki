@@ -4,19 +4,19 @@ There is no standard for equity trading systems. Each stock exchange has its own
 
 2. Order Time Conditions  
  2.1. DAY - A Day order, as the name suggests, is an order which is valid for the day on which it is entered. If the order is not matched during the day, the order gets cancelled automatically at the end of the trading day.  
- 2.2. GTC - A Good Till Cancelled (GTC) order is an order that remains in the system until it is cancelled by the Trading user. It will therefore be able to span trading days if it does not get matched. The maximum number of days a GTC order can remain in the system is notified by the Exchange from time to time.  
- 2.3. GTD - A Good Till Days/Date (GTD) order allows the Trading user to specify the days/date up to which the order should stay in the system. At the end of this period the order will get flushed from the system. Each day/date counted is a calendar day and inclusive of holidays. The days/date counted are inclusive of the day/date on which the order is placed. The maximum number of days a GTD order can remain in the system is notified by the Exchange from time to time.  
- 2.4. IOC - An Immediate or Cancel (IOC) order allows a Trading user to buy or sell a security as soon as the order is released into the market, failing which the order will be removed from the market. Partial match is possible for the order, and the unmatched portion of the order is cancelled immediately.  
+ 2.2. GTC - A Good Till Cancelled (GTC) order is an order that remains in the system until it is cancelled by the broker system. It will therefore be able to span trading days if it does not get matched. The maximum number of days a GTC order can remain in the system is notified by the Exchange from time to time.  
+ 2.3. GTD - A Good Till Days/Date (GTD) order allows the broker system to specify the days/date up to which the order should stay in the system. At the end of this period the order will get flushed from the system. Each day/date counted is a calendar day and inclusive of holidays. The days/date counted are inclusive of the day/date on which the order is placed. The maximum number of days a GTD order can remain in the system is notified by the Exchange from time to time.  
+ 2.4. IOC - An Immediate or Cancel (IOC) order allows a broker system to buy or sell a security as soon as the order is released into the market, failing which the order will be removed from the market. Partial match is possible for the order, and the unmatched portion of the order is cancelled immediately.  
 
 3. Order Price Conditions  
  3.1. Limit Price/Order – An order that allows the price to be specified while entering the order into the system.  
  3.2. Market Price/Order – An order to buy or sell securities at the best price obtainable at the time of entering the order.  
- 3.3. Stop Loss (SL) Price/Order – The one that allows the Trading user to place an order which gets activated only when the market price of the relevant security reaches or crosses a threshold price. Until then the order does not enter the market.  
+ 3.3. Stop Loss (SL) Price/Order – The one that allows the broker system to place an order which gets activated only when the market price of the relevant security reaches or crosses a threshold price. Until then the order does not enter the market.  
 
 4. Order Quantity Conditions  
- 4.1. Disclosed Quantity (DQ)- An order with a DQ condition allows the Trading user to disclose only a part of the order quantity to the market. For example, an order of 1000 with a disclosed quantity condition of 200 will mean that 200 is displayed to the market at a time. After this is traded, another 200 is automatically released and so on till the full order is executed. The Exchange may set a minimum disclosed quantity criteria from time to time.  
- 4.2. MF - Minimum Fill (MF) orders allow the Trading user to specify the minimum quantity by which an order should be filled. For example, an order of 1000 units with minimum fill 200 will require that each trade be for at least 200 units. In other words there will be a maximum of 5 trades of 200 each or a single trade of 1000. The Exchange may lay down norms of MF from time to time.  
- 4.3. AON - All or None orders allow a Trading user to impose the condition that only the full order should be matched against. This may be by way of multiple trades. If the full order is not matched it will stay in the books till matched or cancelled.  
+ 4.1. Disclosed Quantity (DQ)- An order with a DQ condition allows the broker system to disclose only a part of the order quantity to the market. For example, an order of 1000 with a disclosed quantity condition of 200 will mean that 200 is displayed to the market at a time. After this is traded, another 200 is automatically released and so on till the full order is executed. The Exchange may set a minimum disclosed quantity criteria from time to time.  
+ 4.2. MF - Minimum Fill (MF) orders allow the broker system to specify the minimum quantity by which an order should be filled. For example, an order of 1000 units with minimum fill 200 will require that each trade be for at least 200 units. In other words there will be a maximum of 5 trades of 200 each or a single trade of 1000. The Exchange may lay down norms of MF from time to time.  
+ 4.3. AON - All or None orders allow a broker system to impose the condition that only the full order should be matched against. This may be by way of multiple trades. If the full order is not matched it will stay in the books till matched or cancelled.  
 
 5. An instance of an order book is created for each stock that is traded.  
 
@@ -35,15 +35,15 @@ There is no standard for equity trading systems. Each stock exchange has its own
 8.1. Market orders may be partially filled, at different prices.  
 8.2. Limit orders may be partially filled or not filled at all. 
 
-9. Users can proactively enter orders in the system, which will be displayed in the system till the full quantity is matched by one or more of counter-orders and result into trade(s) or is cancelled by the user.
+9. Broker system can proactively enter orders in the system, which will be displayed in the system till the full quantity is matched by one or more of counter-orders and result into trade(s) or is cancelled by the broker system.
 
-10. Alternatively, users may be reactive and put in orders that match with existing orders in the system.  
+10. Alternatively, broker systems may be reactive and put in orders that match with existing orders in the system.  
 
-11. Users can place immediate order cancellations or scheduled order cancellations.  
+11. Broker systems can place immediate order cancellations or scheduled order cancellations.  
 
-12. Users can update an order before it's matched.  
-12.1. Users can modify the share volume of the order, the order fill type (partial or all-or-nothing), the expiration time and the price.  
-12.2. If users change the order's price, the existing order will be cancelled and replaced by a new one, losing its queuing placement.  
+12. Broker systems can update an order before it's matched.  
+12.1. Broker systems can modify the share volume of the order, the order fill type (partial or all-or-nothing), the expiration time and the price.  
+12.2. If broker systems change the order's price, the existing order will be cancelled and replaced by a new one, losing its queuing placement.  
 
 13. Orders are processed in the order below:  
 13.1. Cancel order queue  
@@ -61,10 +61,10 @@ There is no standard for equity trading systems. Each stock exchange has its own
 
 15. Order Result.  An order result (**OR**) is returned when an order is filled (or at least partially filled), when the order is canceled or when the order expires. Market/Limit orders (or stop orders that convert to market orders) may have more than one fill, at different prices.  
 
-16. Trade listing. Upon user request the system should be able to deliver the following lists  
-16.1. User's orders  
-16.1.1. User's pending orders ( orders that haven't been matched ).  
-16.1.2. User's matched orders.  
+16. Trade listing. Upon broker system request the system should be able to deliver the following lists  
+16.1. Broker's orders  
+16.1.1. Broker's pending orders ( orders that haven't been matched ).  
+16.1.2. Broker's matched orders.  
 16.2. Key prices. System should be able to list key prices in every stock order books.  
 16.2.1. Order book key prices  
 16.2.1.1. Buy price  

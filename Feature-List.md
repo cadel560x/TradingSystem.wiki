@@ -7,4 +7,4 @@
 * Cancel orders
 * List current orders
 * List matched orders  
-* List all orders (buy/sell) for every stock (quote stock)  
+* List all orders (buy/sell) for every stock (stock quote)  

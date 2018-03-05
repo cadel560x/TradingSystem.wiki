@@ -1,1 +1,1 @@
-[[/images/Trading System Use Case Diagram.svg|ALT Trading System Use Case Diagram]]
+[[/images/TradingSystemUseCaseDiagram.svg|ALT Trading System Use Case Diagram]]

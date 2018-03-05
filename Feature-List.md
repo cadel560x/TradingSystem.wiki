@@ -1,4 +1,4 @@
-* Accept orders
+* Place orders
   * Buy Orders
   * Sell Order
 * Process orders to find a match according to the market rules

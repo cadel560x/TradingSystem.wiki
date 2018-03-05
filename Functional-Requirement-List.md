@@ -4,19 +4,19 @@ There is no standard for equity trading systems. Each stock exchange has its own
 
 2. Order Time Conditions  
  2.1. DAY - A Day order, as the name suggests, is an order which is valid for the day on which it is entered. If the order is not matched during the day, the order gets cancelled automatically at the end of the trading day.  
- 2.2. GTC - A Good Till Cancelled (GTC) order is an order that remains in the system until it is cancelled by the Trading Member. It will therefore be able to span trading days if it does not get matched. The maximum number of days a GTC order can remain in the system is notified by the Exchange from time to time.  
- 2.3. GTD - A Good Till Days/Date (GTD) order allows the Trading Member to specify the days/date up to which the order should stay in the system. At the end of this period the order will get flushed from the system. Each day/date counted is a calendar day and inclusive of holidays. The days/date counted are inclusive of the day/date on which the order is placed. The maximum number of days a GTD order can remain in the system is notified by the Exchange from time to time.  
- 2.4. IOC - An Immediate or Cancel (IOC) order allows a Trading Member to buy or sell a security as soon as the order is released into the market, failing which the order will be removed from the market. Partial match is possible for the order, and the unmatched portion of the order is cancelled immediately.  
+ 2.2. GTC - A Good Till Cancelled (GTC) order is an order that remains in the system until it is cancelled by the Trading user. It will therefore be able to span trading days if it does not get matched. The maximum number of days a GTC order can remain in the system is notified by the Exchange from time to time.  
+ 2.3. GTD - A Good Till Days/Date (GTD) order allows the Trading user to specify the days/date up to which the order should stay in the system. At the end of this period the order will get flushed from the system. Each day/date counted is a calendar day and inclusive of holidays. The days/date counted are inclusive of the day/date on which the order is placed. The maximum number of days a GTD order can remain in the system is notified by the Exchange from time to time.  
+ 2.4. IOC - An Immediate or Cancel (IOC) order allows a Trading user to buy or sell a security as soon as the order is released into the market, failing which the order will be removed from the market. Partial match is possible for the order, and the unmatched portion of the order is cancelled immediately.  
 
 3. Order Price Conditions  
  3.1. Limit Price/Order – An order that allows the price to be specified while entering the order into the system.  
  3.2. Market Price/Order – An order to buy or sell securities at the best price obtainable at the time of entering the order.  
- 3.3. Stop Loss (SL) Price/Order – The one that allows the Trading Member to place an order which gets activated only when the market price of the relevant security reaches or crosses a threshold price. Until then the order does not enter the market.  
+ 3.3. Stop Loss (SL) Price/Order – The one that allows the Trading user to place an order which gets activated only when the market price of the relevant security reaches or crosses a threshold price. Until then the order does not enter the market.  
 
 4. Order Quantity Conditions  
- 4.1. Disclosed Quantity (DQ)- An order with a DQ condition allows the Trading Member to disclose only a part of the order quantity to the market. For example, an order of 1000 with a disclosed quantity condition of 200 will mean that 200 is displayed to the market at a time. After this is traded, another 200 is automatically released and so on till the full order is executed. The Exchange may set a minimum disclosed quantity criteria from time to time.  
- 4.2. MF - Minimum Fill (MF) orders allow the Trading Member to specify the minimum quantity by which an order should be filled. For example, an order of 1000 units with minimum fill 200 will require that each trade be for at least 200 units. In other words there will be a maximum of 5 trades of 200 each or a single trade of 1000. The Exchange may lay down norms of MF from time to time.  
- 4.3. AON - All or None orders allow a Trading Member to impose the condition that only the full order should be matched against. This may be by way of multiple trades. If the full order is not matched it will stay in the books till matched or cancelled.  
+ 4.1. Disclosed Quantity (DQ)- An order with a DQ condition allows the Trading user to disclose only a part of the order quantity to the market. For example, an order of 1000 with a disclosed quantity condition of 200 will mean that 200 is displayed to the market at a time. After this is traded, another 200 is automatically released and so on till the full order is executed. The Exchange may set a minimum disclosed quantity criteria from time to time.  
+ 4.2. MF - Minimum Fill (MF) orders allow the Trading user to specify the minimum quantity by which an order should be filled. For example, an order of 1000 units with minimum fill 200 will require that each trade be for at least 200 units. In other words there will be a maximum of 5 trades of 200 each or a single trade of 1000. The Exchange may lay down norms of MF from time to time.  
+ 4.3. AON - All or None orders allow a Trading user to impose the condition that only the full order should be matched against. This may be by way of multiple trades. If the full order is not matched it will stay in the books till matched or cancelled.  
 
 5. An instance of an order book is created for each stock that is traded.  
 
@@ -35,35 +35,41 @@ There is no standard for equity trading systems. Each stock exchange has its own
 8.1. Market orders may be partially filled, at different prices.  
 8.2. Limit orders may be partially filled or not filled at all. 
 
-9. Members can proactively enter orders in the system, which will be displayed in the system till the full quantity is matched by one or more of counter-orders and result into trade(s) or is cancelled by the member.
+9. Users can proactively enter orders in the system, which will be displayed in the system till the full quantity is matched by one or more of counter-orders and result into trade(s) or is cancelled by the user.
 
-10. Alternatively, members may be reactive and put in orders that match with existing orders in the system.  
+10. Alternatively, users may be reactive and put in orders that match with existing orders in the system.  
 
-11. Orders are processed in the order below:  
-11.1. Cancel order queue  
-11.2. Market order queues   
-11.2.1. Buy  
-11.2.2. Sell  
-11.3. Limit order queue  
-11.3.1. Buy  
-11.3.2. Sell  
-11.4. Stop order queue  
-11.4.1. Buy  
-11.4.2. Sell   
+11. Users can place immediate order cancellations or scheduled order cancellations.  
 
-12. Acknowledgments. An order acknowledgment (**ACK**) or an error status (**NACK**) is returned immediately when the order is received. The acknowledgment is sent in response to order submissions or cancels.  
+12. Users can update an order before it's matched.  
+12.1. Users can modify the share volume of the order, the order fill type (partial or all-or-nothing), the expiration time and the price.  
+12.2. If users change the order's price, the existing order will be cancelled and replaced by a new one, losing its queuing placement.  
 
-13. Order Result.  An order result (**OR**) is returned when an order is filled (or at least partially filled), when the order is canceled or when the order expires. Market/Limit orders (or stop orders that convert to market orders) may have more than one fill, at different prices.  
+13. Orders are processed in the order below:  
+13.1. Cancel order queue  
+13.2. Market order queues   
+13.2.1. Buy  
+13.2.2. Sell  
+13.3. Limit order queue  
+13.3.1. Buy  
+13.3.2. Sell  
+13.4. Stop order queue  
+13.4.1. Buy  
+13.4.2. Sell   
 
-14. Trade listing. Upon user request the system should be able to deliver the following lists  
-14.1. User's orders  
-14.1.1. User's pending orders ( orders that haven't been matched ).  
-14.1.2. User's matched orders.  
-14.2. Key prices. System should be able to list key prices in every stock order books.  
-14.2.1. Order book key prices  
-14.2.1.1. Buy price  
-14.2.1.2. Ask price  
-14.2.1.3. Last matched price and its traded share volume  
-14.3. Order book lists  
-14.3.1. Buy list. A descending price ordered list with all buying orders in an stock order book.  
-14.3.2. Sell list. An ascending price ordered list with all sell orders in an stock order book.  
+14. Acknowledgments. An order acknowledgment (**ACK**) or an error status (**NACK**) is returned immediately when the order is received. The acknowledgment is sent in response to order submissions or cancels.  
+
+15. Order Result.  An order result (**OR**) is returned when an order is filled (or at least partially filled), when the order is canceled or when the order expires. Market/Limit orders (or stop orders that convert to market orders) may have more than one fill, at different prices.  
+
+16. Trade listing. Upon user request the system should be able to deliver the following lists  
+16.1. User's orders  
+16.1.1. User's pending orders ( orders that haven't been matched ).  
+16.1.2. User's matched orders.  
+16.2. Key prices. System should be able to list key prices in every stock order books.  
+16.2.1. Order book key prices  
+16.2.1.1. Buy price  
+16.2.1.2. Ask price  
+16.2.1.3. Last matched price and its traded share volume  
+16.3. Order book lists  
+16.3.1. Buy list. A descending price ordered list with all buying orders in an stock order book.  
+16.3.2. Sell list. An ascending price ordered list with all sell orders in an stock order book.  

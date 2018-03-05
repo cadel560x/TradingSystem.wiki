@@ -1,13 +1,6 @@
-There is no standard for equity trading system. Each stock exchange has its own rules. I have taken these from the National Stock Exchange of India (NSE).
+There is no standard for equity trading systems. Each stock exchange has its own rules. I have taken these from the National Stock Exchange of India ([NSE](https://www.nseindia.com/products/content/equities/equities/trading_system.htm)).
 
-1. Order Structure  
-1.1. Orders are first numbered and time-stamped on receipt and then immediately processed for potential match.  
-1.2. Order type (buy/sell)  
-1.3. Order class (market, limit, stop)  
-1.4. Unit price (i.e., target price for a limit order)  
-1.5. Number of shares (to be bought or sold)  
-1.6. Partial fill allowed (for limit orders): 1 = partial fill allowed, 0 = no partial fill  
-1.7. Expire time (time the order should be active in the market, in minutes)   
+1. Orders are first numbered and time-stamped on receipt and then immediately processed for potential match.  
 
 2. Order Time Conditions  
  2.1. DAY - A Day order, as the name suggests, is an order which is valid for the day on which it is entered. If the order is not matched during the day, the order gets cancelled automatically at the end of the trading day.  
@@ -56,6 +49,21 @@ There is no standard for equity trading system. Each stock exchange has its own 
 11.3.2. Sell  
 11.4. Stop order queue  
 11.4.1. Buy  
-11.4.2. Sell  
+11.4.2. Sell   
 
-12. When an order completes, either because it is filled, canceled or expires, a status message is returned to the agent that submitted the order  
+12. Acknowledgments. An order acknowledgment (**ACK**) or an error status (**NACK**) is returned immediately when the order is received. The acknowledgment is sent in response to order submissions or cancels.  
+
+13. Order Result.  An order result (**OR**) is returned when an order is filled (or at least partially filled), when the order is canceled or when the order expires. Market/Limit orders (or stop orders that convert to market orders) may have more than one fill, at different prices.  
+
+14. Trade listing. Upon user request the system should be able to deliver the following lists  
+14.1. User's orders  
+14.1.1. User's pending orders ( orders that haven't been matched ).  
+14.1.2. User's matched orders.  
+14.2. Key prices. System should be able to list key prices in every stock order books.  
+14.2.1. Order book key prices  
+14.2.1.1. Buy price  
+14.2.1.2. Ask price  
+14.2.1.3. Last matched price  
+14.3. Order book lists  
+14.3.1. Buy list. A descending price ordered list with all buying orders in an stock order book.  
+14.3.2. Sell list. An ascending price ordered list with all sell orders in an stock order book.  

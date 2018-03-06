@@ -10,8 +10,7 @@ Main Path
 3. An acknowledge (**ACK**) is sent to broker system.  
 
 Extensions  
-2.1. If **LSO** is invalid  
-2.2. A negative acknowledge (**NACK**) is sent to broker system.  
+2.1. If **LSO** is invalid a negative acknowledge (**NACK**) is sent to broker system.  
 
 4.1. If a match is found, both orders are paired by inserting them into the matched-queue.  
 4.2. Buy order is removed from the buying-queue.  

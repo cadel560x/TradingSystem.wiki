@@ -1,9 +1,9 @@
 Primary actor: Broker system
 Pre-condition: Stock order book is already created. Broker system is registered in the Trading System. Trading System is up and ready for incoming orders.  
-Goal:  A limit sell order is created and placed in the order book in the specified order book. 
+Goal:  A Limit Sell Order (**LSO**) is created and placed in the order book in the specified order book. 
 
 Main Path  
-1. Broker system posts a Limit Sell Order (**LSO**).  
+1. Broker system posts a **LSO**.  
 2. Trading system (**TS**) checks **LSO** integrity.   
 4. Prices of the best order from the buying-queue and the incoming **LSO** are compared looking for an immediate match.  
 5. If a match is not found, **LSO** is inserted into the selling-queue.  

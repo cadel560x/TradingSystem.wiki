@@ -1,4 +1,4 @@
-Primary actor: Broker system
+Primary actor: Broker system  
 Pre-condition: Stock order book is already created. Broker system is registered in the Trading System. Trading System is up and ready for incoming orders.  
 Goal:  A Limit Sell Order (**LSO**) is created and placed in the order book in the specified order book. 
 

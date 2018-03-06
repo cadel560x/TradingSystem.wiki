@@ -11,5 +11,5 @@ Main Path
 7. An order result (**OR**) is sent to the broker system.  
 
 Extensions  
-2.1. If **LBO** is invalid  
+2.1. If **MBO** is invalid  
 2.2. A negative acknowledge (**NACK**) is sent to broker system.    

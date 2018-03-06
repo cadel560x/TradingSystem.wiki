@@ -3,8 +3,9 @@
 * Goal:  A Limit Sell Order (**LSO**) is created and placed in the order book in the specified order book. 
 
 Main Path  
-1. Broker system posts a **LSO**.  
-2. Trading system (**TS**) checks **LSO** integrity.   
+1. Broker system posts a **LSO** request.  
+2. Trading system (**TS**) checks **LSO** request integrity.   
+3. **LSO** is created in the stock order book specified by the request.  
 4. Prices of the best order from the buying-queue and the incoming **LSO** are compared looking for an immediate match.  
 5. If a match is not found, **LSO** is inserted into the selling-queue.  
 3. An acknowledge (**ACK**) is sent to broker system.  

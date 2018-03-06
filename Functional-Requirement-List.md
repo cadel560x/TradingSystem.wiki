@@ -33,7 +33,7 @@ There is no standard for equity trading systems. Each stock exchange has its own
 
 8. An order may match partially with another order resulting in multiple trades.  
 8.1. Market orders may be partially filled, at different prices.  
-8.2. Limit orders may be partially filled or not filled at all. 
+8.2. Limit orders may be partially filled or not filled at all.  
 
 9. Broker system can proactively enter orders in the system, which will be displayed in the system till the full quantity is matched by one or more of counter-orders and result into trade(s) or is cancelled by the broker system.
 
@@ -41,35 +41,40 @@ There is no standard for equity trading systems. Each stock exchange has its own
 
 11. Broker systems can place immediate order cancellations or scheduled order cancellations.  
 
-12. Broker systems can update an order before it's matched.  
-12.1. Broker systems can modify the share volume of the order, the order fill type (partial or all-or-nothing), the expiration time and the price.  
-12.2. If broker systems change the order's price, the existing order will be cancelled and replaced by a new one, losing its queuing placement.  
+12. Matched orders are removed from their respective queue and inserted into a matched orders queue.
 
-13. Orders are processed in the order below:  
-13.1. Cancel order queue  
-13.2. Market order queues   
-13.2.1. Buy  
-13.2.2. Sell  
-13.3. Limit order queue  
-13.3.1. Buy  
-13.3.2. Sell  
-13.4. Stop order queue  
-13.4.1. Buy  
-13.4.2. Sell   
+13. Processing the matched orders queue results in a persistent register of the matched orders.
 
-14. Acknowledgments. An order acknowledgment (**ACK**) or an error status (**NACK**) is returned immediately when the order is received. The acknowledgment is sent in response to order submissions or cancels.  
+14. Broker systems can update an order before it's matched.  
+14.1. Broker systems can modify the share volume of the order, the order fill type (partial or all-or-nothing), the expiration time and the price.  
+14.2. If broker systems change the order's price, the existing order will be cancelled and replaced by a new one, losing its queuing placement.  
 
-15. Order Result.  An order result (**OR**) is returned when an order is filled (or at least partially filled), when the order is canceled or when the order expires. Market/Limit orders (or stop orders that convert to market orders) may have more than one fill, at different prices.  
+15. Orders are processed in the order below:  
+15.1. Cancel order queue  
+15.2. Market order queues   
+15.2.1. Buy  
+15.2.2. Sell  
+15.3. Limit order queue  
+15.3.1. Buy  
+15.3.2. Sell  
+15.4. Stop order queue  
+15.4.1. Buy  
+15.4.2. Sell   
+15.5. Matched orders queue  
 
-16. Trade listing. Upon broker system request the system should be able to deliver the following lists  
-16.1. Broker's orders  
-16.1.1. Broker's pending orders ( orders that haven't been matched ).  
-16.1.2. Broker's matched orders.  
-16.2. Key prices. System should be able to list key prices in every stock order books.  
-16.2.1. Order book key prices  
-16.2.1.1. Buy price  
-16.2.1.2. Ask price  
-16.2.1.3. Last matched price and its traded share volume  
-16.3. Order book lists  
-16.3.1. Buy list. A descending price ordered list with all buying orders in an stock order book.  
-16.3.2. Sell list. An ascending price ordered list with all sell orders in an stock order book.  
+16. Acknowledgments. An order acknowledgment (**ACK**) or an error status (**NACK**) is returned immediately when the order is received. The acknowledgment is sent in response to order submissions or cancels.  
+
+17. Order Result.  An order result (**OR**) is returned when an order is filled (or at least partially filled), when the order is canceled or when the order expires. Market/Limit orders (or stop orders that convert to market orders) may have more than one fill, at different prices.  
+
+18. Trade listing. Upon broker system request the system should be able to deliver the following lists  
+18.1. Broker's orders  
+18.1.1. Broker's pending orders ( orders that haven't been matched ).  
+18.1.2. Broker's matched orders.  
+18.2. Key prices. System should be able to list key prices in every stock order books.  
+18.2.1. Order book key prices  
+18.2.1.1. Buy price  
+18.2.1.2. Ask price  
+18.2.1.3. Last matched price and its traded share volume  
+18.3. Order book lists  
+18.3.1. Buy list. A descending price ordered list with all buying orders in an stock order book.  
+18.3.2. Sell list. An ascending price ordered list with all sell orders in an stock order book.  

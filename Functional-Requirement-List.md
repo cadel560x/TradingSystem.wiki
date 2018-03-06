@@ -1,5 +1,9 @@
 There is no standard for equity trading systems. Each stock exchange has its own rules. I have taken these from the National Stock Exchange of India ([NSE](https://www.nseindia.com/products/content/equities/equities/trading_system.htm)).
 
+* Orders posted by the broker system are checked for integrity correctness, this is, the Trading System checks that orders are well-formed.  
+  * Well-formed orders are accepted and an acknowledge notification (**ACK**) is sent to the broker system.    
+  * Badly-formed orders are rejected and a negative acknowledge notification (**NACK**) is sent to the broker system.  
+
 1. Orders are first numbered and time-stamped on receipt and then immediately processed for potential match.  
 
 2. Order Time Conditions  

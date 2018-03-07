@@ -1,5 +1,8 @@
 There is no standard for equity trading systems. Each stock exchange has its own rules. I have taken these from the National Stock Exchange of India ([NSE](https://www.nseindia.com/products/content/equities/equities/trading_system.htm)).
 
+* System should be able to process multiple requests simultaneously for different stock order-books.  
+* System should handle request concurrency for same price in a given stock order-book.  
+
 * Order requests posted by the broker system are checked for integrity correctness, this is, the Trading System checks that orders are well-formed.  
   * Well-formed order requests are accepted and an acknowledge notification (**ACK**) is sent to the broker system.    
   * Badly-formed order requests are rejected and a negative acknowledge notification (**NACK**) is sent to the broker system.  

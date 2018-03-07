@@ -25,3 +25,12 @@
 3.5. Order status: filled, expired, canceled.  
 3.6. Number of fills. {number of shares, fill price}.  
 
+4. OrderBook Structure  
+4.1. BuyQueue  
+4.2. SellQueue  
+4.3. MatchedQueue  
+
+5. Pair  
+5.1. BuyOrder  
+5.2. SellOrder  
+5.3. Timestamp  

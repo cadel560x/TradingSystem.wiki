@@ -5,7 +5,7 @@ There is no standard for equity trading systems. Each stock exchange has its own
 * Order requests posted by the broker system are checked for integrity correctness, this is, the Trading System checks that orders are well-formed.  
   * Well-formed order requests are accepted and an acknowledge notification (**ACK**) is sent to the broker system.    
   * Badly-formed order requests are rejected and a negative acknowledge notification (**NACK**) is sent to the broker system.  
-* System should allow bulk requests of maximum ten orders.
+* System should allow bulk requests of maximum ten orders per oder-book.
 
 1. Orders are created first numbered and time-stamped on receipt and then immediately processed for potential match.  
 
